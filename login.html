@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | EventSphere</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body class="auth-body">
+
+    <header class="navbar auth-navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">E</span>
+            EventSphere<span class="logo-dot">.</span>
+        </a>
+
+        <a href="register.html" class="auth-nav-link">
+            Don't have an account? <strong>Sign Up ↗</strong>
+        </a>
+    </header>
+
+    <main class="auth-layout">
+
+        <section class="auth-visual">
+            <div class="auth-visual-content">
+                <span class="auth-label">WELCOME BACK</span>
+
+                <h1>Your next<br>great experience<br><span>starts here.</span></h1>
+
+                <p>
+                    Connect with your campus community,
+                    discover opportunities and never miss
+                    an exciting event.
+                </p>
+
+                <div class="auth-visual-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=900"
+                        alt="University students together at a campus event">
+                </div>
+
+                <div class="auth-visual-footer">
+                    <span>✦</span> Discover. Register. Experience.
+                </div>
+            </div>
+        </section>
+
+
+        <section class="auth-form-section">
+
+            <div class="auth-form-container">
+
+                <div class="form-icon">✦</div>
+
+                <span class="section-label">YOUR CAMPUS JOURNEY</span>
+
+                <h2>Welcome back!</h2>
+
+                <p class="form-subtitle">
+                    Sign in to continue your EventSphere journey.
+                </p>
+
+                <div id="authMessage" class="auth-message" role="alert" aria-live="polite"></div>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required>
+
+                            <button type="button" class="password-toggle" id="togglePassword">
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-label">
+                            <input type="checkbox" id="remember">
+                            Remember me
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary auth-submit">
+                        Sign In <span>↗</span>
+                    </button>
+
+                </form>
+
+                <div class="auth-divider">
+                    <span>NEW TO EVENTSPHERE?</span>
+                </div>
+
+                <a href="register.html" class="btn btn-outline auth-secondary">
+                    Create Your Account
+                </a>
+
+                <p class="admin-link">
+                    Administrator?
+                    <a href="login.html?role=admin">Admin sign in</a>
+                </p>
+
+                <p class="auth-back">
+                    <a href="index.html">← Back to homepage</a>
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="auth.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrations | EventSphere</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="registrations.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">E</span>
+            <span>Event<span class="brand-light">Sphere</span></span>
+        </a>
+
+        <div class="sidebar-label">ADMIN MENU</div>
+
+        <nav class="sidebar-nav">
+            <a href="admin-dashboard.html" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
+            <a href="manage-events.html" class="nav-link">
+                <span>▣</span> Manage Events
+            </a>
+            <a href="registrations.html" class="nav-link active">
+                <span>▤</span> Registrations
+            </a>
+            <a href="events.html" class="nav-link">
+                <span>◉</span> View Website
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-mini">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Event Manager</small>
+                </div>
+            </div>
+            <a href="login.html" class="logout-link">↪ &nbsp; Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+            <div>
+                <p class="eyebrow">REGISTRATION MANAGEMENT</p>
+                <h1>Registrations</h1>
+            </div>
+            <div class="topbar-right">
+                <span class="admin-avatar">A</span>
+                <span>Administrator</span>
+            </div>
+        </header>
+
+        <section class="page-intro">
+            <div>
+                <h2>Student Registrations</h2>
+                <p>Track student participation and manage event registrations.</p>
+            </div>
+
+            <button class="export-btn" id="exportBtn">
+                ↓ &nbsp; Export CSV
+            </button>
+        </section>
+
+        <!-- Statistics -->
+        <section class="summary-grid">
+            <div class="summary-card">
+                <div class="summary-icon purple">▤</div>
+                <div>
+                    <p>Total Registrations</p>
+                    <h3 id="totalRegistrations">0</h3>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon green">✓</div>
+                <div>
+                    <p>Confirmed</p>
+                    <h3 id="confirmedRegistrations">0</h3>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon orange">◷</div>
+                <div>
+                    <p>Pending</p>
+                    <h3 id="pendingRegistrations">0</h3>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon red">×</div>
+                <div>
+                    <p>Cancelled</p>
+                    <h3 id="cancelledRegistrations">0</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Table -->
+        <section class="registrations-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>All Registrations</h2>
+                    <p>Review and update registration records.</p>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search student, email or event..."
+                    >
+                </div>
+
+                <select id="eventFilter" aria-label="Filter by event">
+                    <option value="all">All Events</option>
+                </select>
+
+                <select id="statusFilter" aria-label="Filter by status">
+                    <option value="all">All Statuses</option>
+                    <option value="Confirmed">Confirmed</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>STUDENT</th>
+                            <th>COLLEGE ID</th>
+                            <th>EVENT</th>
+                            <th>REGISTRATION DATE</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="registrationsTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="empty-state" id="emptyState" hidden>
+                <div class="empty-icon">⌕</div>
+                <h3>No registrations found</h3>
+                <p>Try changing your search or filters.</p>
+            </div>
+
+            <div class="table-footer">
+                <span id="resultCount">Showing 0 registrations</span>
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            EventSphere Admin Panel · Every registration matters.
+        </footer>
+
+    </main>
+</div>
+
+<!-- Registration Details Modal -->
+<div class="modal-overlay" id="detailsModal">
+    <div class="details-modal">
+        <div class="modal-header">
+            <div>
+                <p class="eyebrow">REGISTRATION DETAILS</p>
+                <h2>Student Information</h2>
+            </div>
+            <button class="close-btn" id="closeModal" aria-label="Close">×</button>
+        </div>
+
+        <div class="student-profile">
+            <div class="profile-avatar" id="detailAvatar">S</div>
+            <div>
+                <h3 id="detailName">Student Name</h3>
+                <p id="detailEmail">student@example.com</p>
+            </div>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-item">
+                <span>College ID</span>
+                <strong id="detailCollegeId">—</strong>
+            </div>
+            <div class="detail-item">
+                <span>Department</span>
+                <strong id="detailDepartment">—</strong>
+            </div>
+            <div class="detail-item">
+                <span>Event</span>
+                <strong id="detailEvent">—</strong>
+            </div>
+            <div class="detail-item">
+                <span>Registration Date</span>
+                <strong id="detailDate">—</strong>
+            </div>
+            <div class="detail-item">
+                <span>Registration ID</span>
+                <strong id="detailId">—</strong>
+            </div>
+            <div class="detail-item">
+                <span>Status</span>
+                <strong id="detailStatus">—</strong>
+            </div>
+        </div>
+
+        <div class="modal-actions">
+            <button class="secondary-btn" id="closeDetailsBtn">Close</button>
+        </div>
+    </div>
+</div>
+
+<script src="registrations.js"></script>
+</body>
+</html>

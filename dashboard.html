@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | EventSphere</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">E</span>
+            <span>EventSphere</span>
+        </a>
+
+        <div class="sidebar-label">MENU</div>
+
+        <nav class="sidebar-nav">
+            <a href="student-dashboard.html" class="side-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="events.html" class="side-link">
+                <span>◇</span> Explore Events
+            </a>
+
+            <a href="#registrations" class="side-link">
+                <span>▤</span> My Registrations
+            </a>
+
+            <a href="#profile" class="side-link">
+                <span>♙</span> My Profile
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon">✦</div>
+                <strong>Need assistance?</strong>
+                <p>We're here to help you enjoy every campus experience.</p>
+                <a href="mailto:support@eventsphere.com">Contact Support →</a>
+            </div>
+
+            <a href="index.html" class="side-link logout-link">
+                <span>↪</span> Back to Home
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Topbar -->
+        <header class="dashboard-topbar">
+            <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+
+            <div>
+                <span class="topbar-label">STUDENT PORTAL</span>
+                <p>Manage your campus experience</p>
+            </div>
+
+            <div class="topbar-user">
+                <div class="notification-icon">♧</div>
+                <div class="user-avatar">SA</div>
+                <div class="user-details">
+                    <strong id="topUserName">Shikshi Adhana</strong>
+                    <span>Student</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Welcome -->
+        <section class="welcome-section">
+            <div>
+                <span class="welcome-tag">YOUR CAMPUS JOURNEY</span>
+                <h1>Welcome back, <span id="welcomeName">Shikshi</span>! 👋</h1>
+                <p>Here's what's happening with your events and registrations.</p>
+            </div>
+
+            <a href="events.html" class="primary-btn">Explore Events →</a>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-icon purple">▤</div>
+                <div>
+                    <span>Total Registrations</span>
+                    <h2 id="totalRegistrations">03</h2>
+                    <small>Events you've joined</small>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon green">◷</div>
+                <div>
+                    <span>Upcoming Events</span>
+                    <h2 id="upcomingEvents">02</h2>
+                    <small>Waiting for you</small>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon orange">✓</div>
+                <div>
+                    <span>Completed Events</span>
+                    <h2 id="completedEvents">01</h2>
+                    <small>Experiences completed</small>
+                </div>
+            </article>
+        </section>
+
+        <!-- Registrations -->
+        <section class="content-panel" id="registrations">
+            <div class="panel-heading">
+                <div>
+                    <span class="panel-eyebrow">YOUR ACTIVITIES</span>
+                    <h2>My Registrations</h2>
+                    <p>Keep track of the events you've joined.</p>
+                </div>
+
+                <a href="events.html" class="text-link">Find More Events →</a>
+            </div>
+
+            <div class="registration-list" id="registrationList"></div>
+
+            <div class="no-registrations" id="noRegistrations" hidden>
+                <div class="empty-symbol">◇</div>
+                <h3>No registrations yet</h3>
+                <p>Explore events and register for your first campus experience.</p>
+                <a href="events.html" class="primary-btn">Explore Events</a>
+            </div>
+        </section>
+
+        <!-- Recommended Events -->
+        <section class="content-panel recommended-panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="panel-eyebrow">DISCOVER MORE</span>
+                    <h2>Recommended for You</h2>
+                    <p>Explore more opportunities around your campus.</p>
+                </div>
+            </div>
+
+            <div class="recommended-card">
+                <div class="recommended-image"></div>
+
+                <div class="recommended-info">
+                    <span class="recommend-tag">FEATURED EVENT</span>
+                    <h3>Campus Hackathon</h3>
+                    <p>Build something amazing, collaborate with creative minds, and compete with the best.</p>
+                    <a href="events.html?category=Competition" class="text-link">
+                        Explore Competitions →
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile -->
+        <section class="content-panel profile-panel" id="profile">
+            <div class="panel-heading">
+                <div>
+                    <span class="panel-eyebrow">ACCOUNT INFORMATION</span>
+                    <h2>My Profile</h2>
+                    <p>Your student account details.</p>
+                </div>
+            </div>
+
+            <div class="profile-details">
+                <div>
+                    <span>Full Name</span>
+                    <strong id="profileName">Shikshi Adhana</strong>
+                </div>
+                <div>
+                    <span>Email Address</span>
+                    <strong id="profileEmail">student@example.com</strong>
+                </div>
+                <div>
+                    <span>College ID</span>
+                    <strong id="profileCollegeId">CERT2026001</strong>
+                </div>
+                <div>
+                    <span>Department</span>
+                    <strong id="profileDepartment">Computer Science</strong>
+                </div>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            © <span id="currentYear"></span> EventSphere. All rights reserved.
+        </footer>
+
+    </main>
+</div>
+
+<script src="student.js"></script>
+</body>
+</html>

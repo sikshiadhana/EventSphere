@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Events | EventSphere</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="manage-events.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">E</span>
+            <span>Event<span class="brand-light">Sphere</span></span>
+        </a>
+
+        <div class="sidebar-label">ADMIN MENU</div>
+
+        <nav class="sidebar-nav">
+            <a href="admin-dashboard.html" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
+            <a href="manage-events.html" class="nav-link active">
+                <span>▣</span> Manage Events
+            </a>
+            <a href="registrations.html" class="nav-link">
+                <span>▤</span> Registrations
+            </a>
+            <a href="events.html" class="nav-link">
+                <span>◉</span> View Website
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-mini">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Event Manager</small>
+                </div>
+            </div>
+            <a href="login.html" class="logout-link">↪ &nbsp; Logout</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+            <div>
+                <p class="eyebrow">EVENT MANAGEMENT</p>
+                <h1>Manage Events</h1>
+            </div>
+            <div class="topbar-right">
+                <span class="admin-avatar">A</span>
+                <span class="admin-name">Administrator</span>
+            </div>
+        </header>
+
+        <section class="page-intro">
+            <div>
+                <h2>All Events</h2>
+                <p>Create, update and manage your campus events from one place.</p>
+            </div>
+            <button class="primary-btn" id="addEventBtn">＋ Add New Event</button>
+        </section>
+
+        <!-- Summary -->
+        <section class="summary-grid">
+            <div class="summary-card">
+                <span class="summary-icon purple">▣</span>
+                <div>
+                    <p>Total Events</p>
+                    <h3 id="totalEvents">0</h3>
+                </div>
+            </div>
+            <div class="summary-card">
+                <span class="summary-icon green">◉</span>
+                <div>
+                    <p>Available Events</p>
+                    <h3 id="availableEvents">0</h3>
+                </div>
+            </div>
+            <div class="summary-card">
+                <span class="summary-icon orange">◷</span>
+                <div>
+                    <p>Full Events</p>
+                    <h3 id="fullEvents">0</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Table -->
+        <section class="events-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Event List</h2>
+                    <p>Manage all events published on EventSphere.</p>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="search" id="searchInput" placeholder="Search events by name...">
+                </div>
+
+                <select id="categoryFilter" aria-label="Filter by category">
+                    <option value="all">All Categories</option>
+                    <option value="Technical">Technical</option>
+                    <option value="Cultural">Cultural</option>
+                    <option value="Seminar">Seminar</option>
+                    <option value="Workshop">Workshop</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Competition">Competition</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>EVENT</th>
+                            <th>CATEGORY</th>
+                            <th>DATE</th>
+                            <th>SEATS LEFT</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="eventsTableBody">
+                        <!-- Events added through JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="empty-state" id="emptyState" hidden>
+                <div class="empty-icon">⌕</div>
+                <h3>No events found</h3>
+                <p>Try changing your search or category filter.</p>
+            </div>
+
+            <div class="table-footer">
+                <span id="resultCount">Showing 0 events</span>
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            EventSphere Admin Panel · Manage your campus experiences.
+        </footer>
+
+    </main>
+</div>
+
+<!-- Add/Edit Event Modal -->
+<div class="modal-overlay" id="eventModal">
+    <div class="event-modal">
+
+        <div class="modal-header">
+            <div>
+                <p class="eyebrow">EVENT DETAILS</p>
+                <h2 id="modalTitle">Add New Event</h2>
+            </div>
+            <button type="button" class="close-btn" id="closeModal" aria-label="Close">×</button>
+        </div>
+
+        <form id="eventForm">
+
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label for="eventTitle">Event Name *</label>
+                    <input type="text" id="eventTitle" maxlength="70" placeholder="Enter event name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventCategory">Category *</label>
+                    <select id="eventCategory" required>
+                        <option value="">Select category</option>
+                        <option value="Technical">Technical</option>
+                        <option value="Cultural">Cultural</option>
+                        <option value="Seminar">Seminar</option>
+                        <option value="Workshop">Workshop</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Competition">Competition</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventDate">Event Date *</label>
+                    <input type="date" id="eventDate" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="eventVenue">Venue *</label>
+                    <input type="text" id="eventVenue" maxlength="100" placeholder="Enter event venue" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventCapacity">Total Capacity *</label>
+                    <input type="number" id="eventCapacity" min="1" max="10000" placeholder="e.g. 100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventSeats">Available Seats *</label>
+                    <input type="number" id="eventSeats" min="0" max="10000" placeholder="e.g. 75" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="eventImage">Image URL</label>
+                    <input type="url" id="eventImage" placeholder="https://example.com/event-image.jpg">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="eventDescription">Description *</label>
+                    <textarea id="eventDescription" rows="4" maxlength="500" placeholder="Describe your event..." required></textarea>
+                </div>
+            </div>
+
+            <p class="form-error" id="formError" role="alert"></p>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelModal">Cancel</button>
+                <button type="submit" class="primary-btn" id="saveEventBtn">Save Event</button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+<script src="manage-events.js"></script>
+</body>
+</html>

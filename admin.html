@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | EventSphere</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="adminSidebar">
+
+        <a href="index.html" class="brand">
+            <span class="brand-icon">E</span>
+            <span>EventSphere</span>
+        </a>
+
+        <div class="sidebar-label">ADMIN PANEL</div>
+
+        <nav class="sidebar-nav">
+            <a href="admin-dashboard.html" class="side-link active">
+                <span>▦</span> Overview
+            </a>
+
+            <a href="manage-events.html" class="side-link">
+                <span>◇</span> Manage Events
+            </a>
+
+            <a href="registrations.html" class="side-link">
+                <span>▤</span> Registrations
+            </a>
+
+            <a href="events.html" class="side-link">
+                <span>◎</span> View Website
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon">✦</div>
+                <strong>Administrator Access</strong>
+                <p>Manage campus events and monitor student participation.</p>
+            </div>
+
+            <a href="index.html" class="side-link logout-link">
+                <span>↪</span> Back to Home
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard-main">
+
+        <!-- Topbar -->
+        <header class="dashboard-topbar">
+
+            <button class="sidebar-toggle" id="adminSidebarToggle" aria-label="Toggle sidebar">
+                ☰
+            </button>
+
+            <div>
+                <span class="topbar-label">EVENTSPHERE MANAGEMENT</span>
+                <p>Administrator dashboard</p>
+            </div>
+
+            <div class="topbar-user">
+                <div class="user-avatar admin-avatar">AD</div>
+
+                <div class="user-details">
+                    <strong>Administrator</strong>
+                    <span>Admin Account</span>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Welcome -->
+        <section class="welcome-section admin-welcome">
+
+            <div>
+                <span class="welcome-tag">ADMINISTRATION OVERVIEW</span>
+                <h1>Welcome, <span>Administrator!</span></h1>
+                <p>Here's what's happening across your campus events.</p>
+            </div>
+
+            <a href="manage-events.html" class="primary-btn">
+                + Create New Event
+            </a>
+
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid admin-stats">
+
+            <article class="stat-card">
+                <div class="stat-icon purple">◇</div>
+                <div>
+                    <span>Total Events</span>
+                    <h2 id="adminTotalEvents">07</h2>
+                    <small>Events on the platform</small>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon green">♙</div>
+                <div>
+                    <span>Total Students</span>
+                    <h2 id="adminTotalStudents">248</h2>
+                    <small>Registered student accounts</small>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon orange">▤</div>
+                <div>
+                    <span>Total Registrations</span>
+                    <h2 id="adminTotalRegistrations">132</h2>
+                    <small>Across all events</small>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- Second row statistics -->
+        <section class="admin-secondary-stats">
+
+            <div class="mini-stat-card">
+                <div>
+                    <span>Upcoming Events</span>
+                    <h2 id="adminUpcoming">06</h2>
+                </div>
+                <span class="mini-stat-icon">◷</span>
+            </div>
+
+            <div class="mini-stat-card">
+                <div>
+                    <span>Completed Events</span>
+                    <h2 id="adminCompleted">01</h2>
+                </div>
+                <span class="mini-stat-icon">✓</span>
+            </div>
+
+            <div class="mini-stat-card">
+                <div>
+                    <span>Available Seats</span>
+                    <h2 id="adminAvailableSeats">267</h2>
+                </div>
+                <span class="mini-stat-icon">♧</span>
+            </div>
+
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="content-panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="panel-eyebrow">QUICK ACCESS</span>
+                    <h2>Management Tools</h2>
+                    <p>Access the important administration features.</p>
+                </div>
+            </div>
+
+            <div class="admin-actions-grid">
+
+                <a href="manage-events.html" class="admin-action-card">
+                    <div class="action-icon purple">＋</div>
+                    <div>
+                        <h3>Manage Events</h3>
+                        <p>Create, edit and remove events.</p>
+                    </div>
+                    <span>→</span>
+                </a>
+
+                <a href="registrations.html" class="admin-action-card">
+                    <div class="action-icon green">▤</div>
+                    <div>
+                        <h3>View Registrations</h3>
+                        <p>Check student registration records.</p>
+                    </div>
+                    <span>→</span>
+                </a>
+
+                <a href="events.html" class="admin-action-card">
+                    <div class="action-icon orange">◎</div>
+                    <div>
+                        <h3>Preview Website</h3>
+                        <p>See how students view events.</p>
+                    </div>
+                    <span>→</span>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- Recent Registrations -->
+        <section class="content-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="panel-eyebrow">LATEST ACTIVITY</span>
+                    <h2>Recent Registrations</h2>
+                    <p>Latest student registrations across events.</p>
+                </div>
+
+                <a href="registrations.html" class="text-link">
+                    View All →
+                </a>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Event</th>
+                            <th>Registration Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentRegistrations"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Event Overview -->
+        <section class="content-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="panel-eyebrow">EVENT PERFORMANCE</span>
+                    <h2>Event Overview</h2>
+                    <p>Monitor registrations and available seats.</p>
+                </div>
+
+                <a href="manage-events.html" class="text-link">
+                    Manage Events →
+                </a>
+            </div>
+
+            <div class="event-overview-list" id="eventOverviewList"></div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            © <span id="currentYear"></span> EventSphere. Admin Panel.
+        </footer>
+
+    </main>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

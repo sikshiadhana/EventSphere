@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EventSphere - Discover, register and experience amazing campus events.">
+    <title>EventSphere | Discover. Register. Experience.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">E</span>
+            EventSphere<span class="logo-dot">.</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html" class="active">Home</a>
+            <a href="events.html">Explore Events</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="login.html" class="btn-login">Log In</a>
+            <a href="register.html" class="btn btn-primary nav-register">Get Started ↗</a>
+        </div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="live-dot"></span>
+                    YOUR CAMPUS. YOUR COMMUNITY. YOUR MOMENT.
+                </div>
+
+                <h1>
+                    Make Every<br>
+                    Campus Moment<br>
+                    <span>Count.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover exciting college events, connect with
+                    your community and create experiences that stay
+                    with you forever. Everything happening on campus,
+                    all in one place.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="events.html" class="btn btn-primary btn-large">
+                        Explore Events <span>↗</span>
+                    </a>
+
+                    <a href="register.html" class="btn btn-outline btn-large">
+                        Join EventSphere
+                    </a>
+                </div>
+
+                <div class="hero-note">
+                    <span>✦</span> One platform. Endless experiences.
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-image-wrapper">
+                    <img
+                        src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1000"
+                        alt="University event with students attending a conference"
+                    >
+
+                    <div class="floating-card floating-top">
+                        <span class="floating-icon">✦</span>
+                        <div>
+                            <strong>Discover</strong>
+                            <small>Something exciting</small>
+                        </div>
+                    </div>
+
+                    <div class="floating-card floating-bottom">
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>You're on the list!</strong>
+                            <small>Your next experience awaits.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-decoration"></div>
+            </div>
+        </section>
+
+
+        <!-- INTRO STRIP -->
+        <section class="intro-strip">
+            <p>BUILT FOR CAMPUS LIFE</p>
+            <h2>Everything happening on campus, <span>in one place.</span></h2>
+        </section>
+
+
+        <!-- FEATURED EVENTS -->
+        <section class="section events-section" id="events">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">WHAT'S HAPPENING</span>
+                    <h2>Explore the <span>experience.</span></h2>
+                    <p>Find something that inspires you, challenges you or brings you together.</p>
+                </div>
+
+                <a href="events.html" class="text-link">View all events ↗</a>
+            </div>
+
+            <div class="event-grid">
+
+                <article class="event-card">
+                    <div class="event-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"
+                            alt="Students working on technology projects"
+                        >
+                        <span class="event-category">TECHNICAL</span>
+                    </div>
+
+                    <div class="event-info">
+                        <div class="event-date">◷ &nbsp; Upcoming event</div>
+                        <h3>Code & Conquer</h3>
+                        <p>A coding competition for the next generation of innovators.</p>
+
+                        <div class="event-footer">
+                            <span>💻 Technology</span>
+                            <a href="events.html">Explore ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="event-card">
+                    <div class="event-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=700"
+                            alt="Live music festival"
+                        >
+                        <span class="event-category cultural">CULTURAL</span>
+                    </div>
+
+                    <div class="event-info">
+                        <div class="event-date">◷ &nbsp; Upcoming event</div>
+                        <h3>Rhythm & Vibes</h3>
+                        <p>A celebration of music, creativity and campus talent.</p>
+
+                        <div class="event-footer">
+                            <span>🎵 Music</span>
+                            <a href="events.html">Explore ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="event-card">
+                    <div class="event-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?w=700"
+                            alt="People participating in a workshop"
+                        >
+                        <span class="event-category workshop">WORKSHOP</span>
+                    </div>
+
+                    <div class="event-info">
+                        <div class="event-date">◷ &nbsp; Upcoming event</div>
+                        <h3>Future Minds</h3>
+                        <p>Learn new skills and explore ideas with industry experts.</p>
+
+                        <div class="event-footer">
+                            <span>🚀 Learning</span>
+                            <a href="events.html">Explore ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <p class="preview-note">
+                * These are illustrative preview cards. Live event information will come from the database.
+            </p>
+
+        </section>
+
+
+        <!-- CATEGORIES -->
+        <section class="categories-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">FIND YOUR INTEREST</span>
+                    <h2>Explore by <span>category.</span></h2>
+                    <p>Whatever your passion, there is something waiting for you.</p>
+                </div>
+            </div>
+
+            <div class="category-grid">
+               <a href="events.html?category=Technical">Technical</a>
+                    <span>💻</span>
+                    <h3>Technical</h3>
+                    <small>Code, innovate, build</small>
+                </a>
+
+                <a href="events.html?category=Cultural">Cultural</a>
+                    <span>🎭</span>
+                    <h3>Cultural</h3>
+                    <small>Express your creativity</small>
+                </a>
+
+                <a href="events.html?category=Sports">Sports</a>
+                    <span>🏆</span>
+                    <h3>Sports</h3>
+                    <small>Play with passion</small>
+                </a>
+
+                <a href="events.html?category=Workshop">Workshops</a>
+                    <span>🧠</span>
+                    <h3>Workshops</h3>
+                    <small>Learn something new</small>
+                </a>
+
+                <a href="events.html?category=Seminar">Seminars</a>
+                    <span>🎤</span>
+                    <h3>Seminars</h3>
+                    <small>Discover new perspectives</small>
+                </a>
+
+                <a href="events.html?category=Competition">Competitions</a>
+                    <span>⚡</span>
+                    <h3>Competitions</h3>
+                    <small>Challenge yourself</small>
+                </a>
+            </div>
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+        <section class="section how-section" id="how-it-works">
+
+            <div class="section-heading centered-heading">
+                <span class="section-label">SIMPLE BY DESIGN</span>
+                <h2>Your next experience is <span>three steps away.</span></h2>
+                <p>Getting involved in campus life has never been easier.</p>
+            </div>
+
+            <div class="steps-grid">
+
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">🔎</div>
+                    <h3>Discover</h3>
+                    <p>Browse exciting events happening across your campus.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">✍️</div>
+                    <h3>Register</h3>
+                    <p>Choose your event and reserve your seat in a few clicks.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">🎉</div>
+                    <h3>Experience</h3>
+                    <p>Show up, participate and make unforgettable memories.</p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- CTA -->
+        <section class="cta-section" id="about">
+            <div class="cta-content">
+                <span class="section-label">YOUR CAMPUS JOURNEY STARTS HERE</span>
+                <h2>Don't just hear about it.<br><span>Be a part of it.</span></h2>
+                <p>Join EventSphere and never miss an opportunity to experience more.</p>
+                <a href="register.html" class="btn btn-white btn-large">
+                    Get Started Today ↗
+                </a>
+            </div>
+            <div class="cta-decoration">E.</div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">E</span>
+                    EventSphere<span class="logo-dot">.</span>
+                </a>
+                <p>Discover. Register. Experience.<br>
+                Making campus life more connected.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <a href="events.html">All Events</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#about">About Us</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Account</h4>
+                <a href="login.html">Student Login</a>
+                <a href="register.html">Create Account</a>
+                <a href="admin-dashboard.html">Admin Portal</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="currentYear"></span> EventSphere. All rights reserved.</p>
+            <p>Made for campus communities. ✦</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+
+</body>
+</html>
